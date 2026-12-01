@@ -61,12 +61,29 @@
     f.appendChild(group(T('Dil'), LANGS.map(function (x) { return { v: x.l, t: x.n }; }), 'lang', lang));
     if (isWelcome && !cur.lang) f.appendChild(el('p', 'dlg-hint', T('Cihazının diline göre önerildi.')));
     f.appendChild(group(T('Ülke'), COUNTRIES.map(function (x) { return { v: x.c, t: LANG === 'en' ? x.en : x.tr, disabled: !x.live, note: x.live ? null : T('yakında') }; }), 'country', country));
+    var N = window.KISACA_NOTIFY;
+    if (N && !isWelcome) {
+      var ns = N.settings();
+      var fsn = el('fieldset', 'opt-group'); fsn.appendChild(el('legend', null, T('Bildirimler')));
+      [['news', T('Sabah haberleri'), '08.00'], ['game', T('Oyun hatırlatması'), '12.45']].forEach(function (x) {
+        var lab = el('label', 'opt'); var cb = el('input'); cb.type = 'checkbox'; cb.name = 'n-' + x[0]; cb.checked = ns[x[0]];
+        lab.appendChild(cb); lab.appendChild(el('span', null, x[1])); lab.appendChild(el('small', null, x[2]));
+        fsn.appendChild(lab);
+      });
+      fsn.appendChild(el('p', 'dlg-hint', T('Saatler seçtiğin ülkenin saatine göredir. Oyunları bitirdiysen o gün hatırlatma gelmez.')));
+      f.appendChild(fsn);
+    }
     var go = el('button', 'btn', isWelcome ? T('Başla') : T('Kaydet')); go.type = 'submit';
     f.appendChild(go);
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var l = f.lang.value, c = f.country.value || 'TR';
       P.set({ lang: l, country: c, welcomed: true });
+      var N = window.KISACA_NOTIFY;
+      if (N) {
+        if (!isWelcome) [].slice.call(f.querySelectorAll('input[name^="n-"]')).forEach(function (cb) { var n = P.get().notify || {}; n[cb.name.slice(2)] = cb.checked; P.set({ notify: n }); });
+        if (!P.get().notifyAsked) N.ask(); else N.reschedule();
+      }
       onDone();
       if (l !== LANG) {
         if (!window.KISACA_ROUTED) location.reload();

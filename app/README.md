@@ -23,4 +23,11 @@ npm run ios       # Xcode'da açar
 - Gizlilik metni: https://kisaca.vercel.app/gizlilik.html (mağaza formlarında istenir).
 - Reklam: Uygulamada web reklamı kapalı. Uygulama içi reklam için AdMob (`@capacitor-community/admob`) ve Google'ın UMP izin SDK'sı eklenmeli; iOS'ta App Tracking Transparency izni gerekir.
 - Giriş bağlantısı şimdilik tarayıcıda açılır. Uygulama içinde açılması için Universal Links (iOS) / App Links (Android) ve Supabase yönlendirme adresi eklenmeli.
-- Apple, yalnızca web sitesini saran uygulamaları reddedebiliyor (Kural 4.2). Çevrimdışı okuma, oyunlar, hesap ve ileride bildirimler bu riski azaltır; bildirimleri (ör. "Yeni baskı hazır") eklemek önerilir.
+- Apple, yalnızca web sitesini saran uygulamaları reddedebiliyor (Kural 4.2). Çevrimdışı okuma, oyunlar, hesap ve yerel bildirimler bu riski azaltır.
+
+## Bildirimler
+`@capacitor/local-notifications` ile telefonda planlanır (sunucu, APNs/FCM ayarı gerekmez). Mantık `../notify.js` dosyasında.
+- Sabah haberleri 08.00, oyun hatırlatması 12.45; ikisi de kullanıcının seçtiği ülkenin saat dilimine göre.
+- O günün üç oyunu bittiyse oyun hatırlatması gönderilmez; seri varsa metinde gösterilir.
+- İzin, karşılama ekranından sonra bir kez istenir; Dil ve ülke penceresinden ikisi ayrı ayrı kapatılabilir.
+- Android'de kesin alarm izni bilerek kaldırıldı; bildirim birkaç dakika geç gelebilir.
