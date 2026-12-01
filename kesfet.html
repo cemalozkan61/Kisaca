@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keşfet · Kısaca</title>
+<meta name="description" content="Dünya, ekonomi, spor, teknoloji, bilim, siyaset, sağlık ve kültür haberleri; kaynaklarıyla ve kısaca.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keşfet · Kısaca">
+<meta property="og:description" content="Her sabah 8 haber, kaynaklarıyla ve kısaca; yanında iki dakikalık bir bulmaca.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kısaca">
+<meta name="theme-color" content="#0b0f0e">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://kisaca.vercel.app/kesfet.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-explore">
+<a class="skip" href="#ara">İçeriğe geç</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Kısaca ana sayfa">kısaca</a>
+    <nav aria-label="Bölümler">
+      <a href="./#haberler">Haberler</a>
+      <a href="kesfet.html" aria-current="page">Keşfet</a>
+      <a href="./#oyun">Oyunlar</a>
+      <a href="./#kisa">Kısa kısa</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="btn" href="./#oyun">Oyna</a>
+  </div>
+</header>
+<main>
+  <section class="sec explore-top">
+    <div class="wrap">
+      <div class="sec-head"><h1 class="h-page">Keşfet</h1><p>İlgi alanlarını seç, konuya göre ara. Varsayılan sıralama önem puanına göre.</p></div>
+      <form class="search" role="search" id="search-form">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg>
+        <input id="ara" type="search" placeholder="Konu veya haber ara..." aria-label="Konu veya haber ara" autocomplete="off" enterkeyhint="search">
+        <button type="button" id="ara-temizle" aria-label="Aramayı temizle" hidden>×</button>
+      </form>
+      <div class="topics" id="topics" role="group" aria-label="Kategoriler"></div>
+    </div>
+  </section>
+  <section class="sec feed-sec" aria-labelledby="feed-h">
+    <div class="wrap">
+      <div class="feed-head">
+        <h2 id="feed-h">Tüm haberler</h2>
+        <div class="seg" role="radiogroup" aria-label="Sıralama">
+          <button type="button" role="radio" aria-checked="true" data-sort="onemli">Önemli</button>
+          <button type="button" role="radio" aria-checked="false" data-sort="yeni">En yeni</button>
+        </div>
+      </div>
+      <p class="feed-count" id="feed-count" aria-live="polite"></p>
+      <ol class="feed" id="feed"></ol>
+      <div class="feed-more"><button type="button" class="btn btn-ghost" id="more" hidden>Daha fazla göster</button></div>
+      <p class="trust">Her haber yapay zekâ yardımıyla özetlenir ve kaynağına bağlanır. <a href="yontem.html">Haberleri nasıl seçiyoruz?</a></p>
+    </div>
+  </section>
+</main>
+<nav class="tabbar" aria-label="Uygulama menüsü">
+  <a href="./"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/></svg>Bugün</a>
+  <a href="kesfet.html" class="on" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg>Keşfet</a>
+  <a href="./#oyun"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>Oyunlar</a>
+  <a href="./#kisa"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>Kısa kısa</a>
+</nav>
+<footer class="foot">
+  <div class="wrap">
+    <p>Kısaca, günün önemli haberlerini farklı kaynaklardan derleyip kısaltır; her haberin altındaki bağlantı asıl kaynağa gider. Yeni baskı her sabah 06.30'da, yeni işlem her gece 00.00'da (TSİ).</p>
+    <p><a href="yontem.html">Haberleri nasıl seçiyoruz?</a> &nbsp;·&nbsp; © 2026 Kısaca</p>
+  </div>
+</footer>
+<script src="ads.js"></script>
+<script src="kesfet.js"></script>
+</body>
+</html>

@@ -147,7 +147,7 @@
   (function () {
     var tabs = [].slice.call(document.querySelectorAll('.tabbar a'));
     if (!tabs.length || !('IntersectionObserver' in window)) return;
-    var map = { bugun: 0, haberler: 0, kategoriler: 1, oyun: 2, kisa: 3 };
+    var map = { bugun: 0, haberler: 0, kategoriler: 0, oyun: 2, kisa: 3 };
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;

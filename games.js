@@ -17,22 +17,6 @@
   var fmt = function (n) { return Number(n).toLocaleString('tr-TR'); };
 
   /* ---------- bonus içerik bankası (her gün kendiliğinden döner) ---------- */
-  var WORDS = [
-    { c: ['Yörünge', 'Ay', 'Haberleşme'], a: 'UYDU' },
-    { c: ['Pist', 'Kanat', 'Kalkış'], a: 'UÇAK' },
-    { c: ['Kök', 'Gövde', 'Yaprak'], a: 'AĞAÇ' },
-    { c: ['Zincir', 'Pedal', 'Gidon'], a: 'BİSİKLET' },
-    { c: ['Sayfa', 'Yazar', 'Cilt'], a: 'KİTAP' },
-    { c: ['Enlem', 'Boylam', 'Ölçek'], a: 'HARİTA' },
-    { c: ['Tel', 'Akort', 'Pena'], a: 'GİTAR' },
-    { c: ['Lav', 'Krater', 'Püskürme'], a: 'YANARDAĞ' },
-    { c: ['Peron', 'Ray', 'Vagon'], a: 'TREN' },
-    { c: ['Akrep', 'Yelkovan', 'Kadran'], a: 'SAAT' },
-    { c: ['Piston', 'Silindir', 'Yakıt'], a: 'MOTOR' },
-    { c: ['Klavye', 'İşlemci', 'Ekran'], a: 'BİLGİSAYAR' },
-    { c: ['Fener', 'Liman', 'Dalga'], a: 'DENİZ' },
-    { c: ['Kale', 'Penaltı', 'Hakem'], a: 'FUTBOL' }
-  ];
   var ORDERS = [
     { e: [['İlk iPhone tanıtıldı', 2007], ['Curiosity Mars\'a indi', 2012], ['James Webb Teleskobu fırlatıldı', 2021]] },
     { e: [['İstanbul\'un fethi', 1453], ['Kolomb Amerika kıyılarına ulaştı', 1492], ['Fransız Devrimi', 1789]] },
@@ -65,8 +49,8 @@
     { n: 'Spor', s: ['⚽', '🏀', '🎾', '🏐', '🏈', '⚾'] }
   ];
   /* haftanın günü → bonus oyun (Haritada Bul ve Görsel Dedektif hazır olunca yerlerine geçecek) */
-  var BONUS = { 1: 'kelime', 2: 'kelime', 3: 'tahmin', 4: 'sira', 5: 'tahmin', 6: 'esini', 0: 'sira' };
-  var BONUS_NAME = { kelime: 'Kelimeyi Bul', sira: 'Önce Hangisi?', tahmin: 'En Yakın Tahmin', esini: 'Eşini Bul' };
+  var BONUS = { 1: 'sira', 2: 'tahmin', 3: 'esini', 4: 'sira', 5: 'tahmin', 6: 'esini', 0: 'sira' };
+  var BONUS_NAME = { sira: 'Önce Hangisi?', tahmin: 'En Yakın Tahmin', esini: 'Eşini Bul' };
   var DAYS = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
   function pick(list, d, salt) { return list[(dayIndex(d) * 7 + salt) % list.length]; }
   function shuffled(arr, seed) {
@@ -99,8 +83,7 @@
   });
   function isDone(g) {
     if (g === 'islem') { var s = store.get('kisaca:islem:' + D); return !!(s && s.done); }
-    if (g === 'test') { var dd = (window.KISACA_DATA && window.KISACA_DATA.date) || D; var q = store.get('kisaca:test:' + dd); return !!(q && q.done); }
-    var r = store.get(KEY(g)); return !!(r && r.done);
+        var r = store.get(KEY(g)); return !!(r && r.done);
   }
   function refreshDone() {
     var n = 0;
@@ -115,46 +98,73 @@
   document.addEventListener('kisaca:done', refreshDone);
   function done(g, rec) { rec.done = true; store.set(KEY(g), rec); refreshDone(); }
 
-  function resultBox(stars, head, line, extra) {
+  function resultBox(stars, head, line, extra, share) {
     var b = el('div', 'gres');
     if (stars != null) b.appendChild(el('p', 'gstars', STAR(stars)));
     b.appendChild(el('h3', null, head));
     if (line) b.appendChild(el('p', null, line));
     if (extra) b.appendChild(extra);
+    if (share) {
+      var sb = el('button', 'btn', 'Sonucu paylaş'); sb.type = 'button';
+      sb.addEventListener('click', function () {
+        var txt = share + '\n' + location.origin;
+        if (navigator.share) navigator.share({ text: txt }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { sb.textContent = 'Kopyalandı'; });
+      });
+      b.appendChild(sb);
+    }
     var n = el('p', 'gnext', 'Yeni oyunlar gece 00.00\'da (TSİ).');
     b.appendChild(n);
+    if (window.KISACA_ADS && window.KISACA_ADS.on && window.KISACA_ADS.mount) b.appendChild(window.KISACA_ADS.mount('oyun-sonuc'));
     return b;
   }
 
-  /* ---------- Gündem Testi ---------- */
+  /* ---------- Günün 5 Sorusu ---------- */
+  var CATS5 = ['Dünya', 'Ekonomi', 'Spor', 'Teknoloji', 'Bilim ve Kültür'];
+  function fiveFor(d) {
+    var data = window.KISACA_DATA || {}, bank = window.KISACA_BANK || {};
+    var fresh = data.date && dayIndex(d) - dayIndex(data.date) <= 1;
+    var news = fresh ? (data.quiz || []) : [];
+    return CATS5.map(function (c, ci) {
+      var n = news.filter(function (q) { return q.cat === c; })[0];
+      if (n) return Object.assign({ cat: c, news: true }, n);
+      var list = bank[c] || [];
+      if (!list.length) return null;
+      return Object.assign({ cat: c, news: false }, list[(dayIndex(d) * 3 + ci * 5) % list.length]);
+    }).filter(Boolean);
+  }
   function renderTest() {
     var box = $('#test-body'); box.innerHTML = '';
-    var data = window.KISACA_DATA || {};
-    var Q = data.quiz;
-    if (!Q || !Q.length) { box.appendChild(el('p', 'gintro', 'Bugünün soruları sabah baskısıyla birlikte gelecek.')); return; }
-    var rec = store.get('kisaca:test:' + (data.date || D)) || { picks: [], done: false };
-    var key = 'kisaca:test:' + (data.date || D);
-    box.appendChild(el('p', 'gintro', 'Bugünün haberlerinden ' + Q.length + ' soru. Cevaplar yukarıdaki haberlerde.'));
+    var Q = fiveFor(D);
+    var key = KEY('test');
+    var rec = store.get(key) || { picks: [], done: false };
+    box.appendChild(el('p', 'gintro', 'Beş kategoriden birer soru. Haber etiketli sorunun cevabı yukarıdaki haberlerde.'));
+    var dots = el('ol', 'qdots'); dots.setAttribute('aria-label', 'İlerleme');
+    Q.forEach(function (q, i) { var p = rec.picks[i]; var li = el('li', p == null ? '' : p === q.answer ? 'ok' : 'bad'); li.title = q.cat; dots.appendChild(li); });
+    box.appendChild(dots);
+    var cur = Q.findIndex(function (_, i) { return rec.picks[i] == null; });
     Q.forEach(function (q, qi) {
+      var picked = rec.picks[qi];
+      if (picked == null && qi !== cur) return;
       var card = el('div', 'qcard');
-      card.appendChild(el('p', 'qno', (qi + 1) + '/' + Q.length));
+      var meta = el('p', 'qno');
+      var ch = el('span', 'chip', q.cat); ch.setAttribute('data-c', q.cat === 'Bilim ve Kültür' ? 'Bilim ve Teknoloji' : q.cat === 'Teknoloji' ? 'Teknoloji' : q.cat);
+      meta.appendChild(document.createTextNode((qi + 1) + '/' + Q.length + '  '));
+      meta.appendChild(ch);
+      if (q.news) meta.appendChild(el('span', 'qtag', 'Haber'));
+      card.appendChild(meta);
       card.appendChild(el('h3', null, q.q));
       var opts = el('div', 'qopts');
-      var picked = rec.picks[qi];
       q.options.forEach(function (o, oi) {
         var b = el('button', 'qopt', o); b.type = 'button';
-        if (picked != null) {
-          b.disabled = true;
-          if (oi === q.answer) b.classList.add('ok');
-          else if (oi === picked) b.classList.add('bad');
-        }
+        if (picked != null) { b.disabled = true; if (oi === q.answer) b.classList.add('ok'); else if (oi === picked) b.classList.add('bad'); }
         b.addEventListener('click', function () {
           if (rec.picks[qi] != null) return;
           rec.picks[qi] = oi;
-          var all = Q.every(function (_, i) { return rec.picks[i] != null; });
-          store.set(key, rec);
-          if (all) { rec.done = true; store.set(key, rec); refreshDone(); }
+          if (Q.every(function (_, i) { return rec.picks[i] != null; })) { rec.done = true; rec.score = Q.filter(function (x, i) { return rec.picks[i] === x.answer; }).length; done('test', rec); }
+          else store.set(key, rec);
           renderTest();
+          var next = box.querySelector('.qcard:last-of-type .qopt:not(:disabled)'); if (next) next.focus({ preventScroll: true });
         });
         opts.appendChild(b);
       });
@@ -164,40 +174,8 @@
     });
     if (rec.done) {
       var right = Q.filter(function (q, i) { return rec.picks[i] === q.answer; }).length;
-      box.appendChild(resultBox(right, right + '/' + Q.length + ' doğru', right === Q.length ? 'Gündemi tam takip ediyorsun.' : 'Haberlere bir göz atmak iyi olabilir.'));
-    }
-  }
-
-  /* ---------- Bonus: Kelimeyi Bul ---------- */
-  function renderKelime(box) {
-    var P = pick(WORDS, D, 1);
-    var rec = store.get(KEY('bonus')) || { open: 1, tries: [], done: false, won: false };
-    box.appendChild(el('p', 'gintro', 'Üç ipucu, tek kelime. Her yanlış tahminde yeni bir ipucu açılır. Üç hakkın var.'));
-    var cl = el('ol', 'clues');
-    P.c.forEach(function (c, i) { var li = el('li', i < rec.open || rec.done ? 'on' : '', i < rec.open || rec.done ? c : 'İpucu ' + (i + 1)); cl.appendChild(li); });
-    box.appendChild(cl);
-    box.appendChild(el('p', 'glen', P.a.length + ' harf'));
-    if (!rec.done) {
-      var f = el('form', 'gform');
-      var inp = el('input'); inp.type = 'text'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Tahminin'); inp.placeholder = 'Tahminini yaz';
-      var b = el('button', 'btn', 'Tahmin et'); b.type = 'submit';
-      f.appendChild(inp); f.appendChild(b);
-      f.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var g = norm(inp.value); if (!g) return;
-        rec.tries.push(inp.value.trim());
-        if (g === norm(P.a)) { rec.won = true; rec.done = true; }
-        else if (rec.open >= 3) { rec.done = true; }
-        else rec.open += 1;
-        if (rec.done) done('bonus', rec); else store.set(KEY('bonus'), rec);
-        renderBonus();
-      });
-      box.appendChild(f);
-      if (rec.tries.length) box.appendChild(el('p', 'gmsg', 'Olmadı: ' + rec.tries.join(', ')));
-      setTimeout(function () { inp.focus({ preventScroll: true }); }, 0);
-    } else {
-      var stars = rec.won ? 4 - rec.open : 0;
-      box.appendChild(resultBox(stars, rec.won ? 'Buldun: ' + P.a : 'Cevap: ' + P.a, rec.won ? rec.open + '. ipucunda bildin.' : 'Yarın yeni kelime var.'));
+      var st = right === 5 ? 3 : right >= 4 ? 2 : right >= 2 ? 1 : 0;
+      box.appendChild(resultBox(st, right + '/5 doğru', right === 5 ? 'Tam puan. Yarın yeni beş soru var.' : 'Yarın beş yeni soru gelecek.', null, 'Kısaca · Günün 5 Sorusu ' + Q.map(function (q, i) { return rec.picks[i] === q.answer ? '🟩' : '🟥'; }).join('') + ' ' + right + '/5'));
     }
   }
 
@@ -308,7 +286,7 @@
 
   function renderBonus() {
     var box = $('#bonus-body'); box.innerHTML = '';
-    ({ kelime: renderKelime, sira: renderSira, tahmin: renderTahmin, esini: renderEsini })[bonusType](box);
+    ({ sira: renderSira, tahmin: renderTahmin, esini: renderEsini })[bonusType](box);
   }
 
   /* haftalık bonus takvimi */

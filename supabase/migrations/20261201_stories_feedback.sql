@@ -1,0 +1,7 @@
+-- Keşfet için haber tablosu ve okur geri bildirimi (Supabase'e uygulandı: 1 Aralık 2026)
+-- stories: lang, country, category (8 kategori), title, summary, why, sources jsonb,
+--   score 0-100, scores jsonb (etki 30, güncellik 20, doğrulama 20, ilgi 15, özgünlük 15),
+--   status draft|review|published|rejected, ai_summary, corrections jsonb, edition_date,
+--   published_at, updated_at (içerik değişince tetikleyiciyle), fts (turkish tsvector)
+-- RLS: anon yalnızca status = 'published' okur.
+-- feedback: anon yalnızca ekleyebilir (5-2000 karakter), okuyamaz.

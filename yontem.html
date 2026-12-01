@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haberleri nasıl seçiyoruz? · Kısaca</title>
+<meta name="description" content="Kısaca haberleri nasıl seçer, yapay zekâyı nasıl kullanır, hataları nasıl düzeltir ve reklamları nasıl ayırır.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Haberleri nasıl seçiyoruz? · Kısaca">
+<meta property="og:description" content="Her sabah 8 haber, kaynaklarıyla ve kısaca; yanında iki dakikalık bir bulmaca.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kısaca">
+<meta name="theme-color" content="#0b0f0e">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://kisaca.vercel.app/yontem.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Kısaca ana sayfa">kısaca</a>
+    <nav aria-label="Bölümler">
+      <a href="./#haberler">Haberler</a>
+      <a href="kesfet.html">Keşfet</a>
+      <a href="./#oyun">Oyunlar</a>
+      <a href="./#kisa">Kısa kısa</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="btn" href="./#oyun">Oyna</a>
+  </div>
+</header>
+<main id="icerik">
+  <article class="sec doc">
+    <div class="wrap doc-wrap">
+      <h1 class="h-page">Haberleri nasıl seçiyoruz?</h1>
+      <p class="lead">Kısaca her gün çok sayıda kaynaktan haber toplar, aynı olayı anlatan haberleri birleştirir, aşağıdaki kurallara göre seçer ve kısaltır. Bu sayfa o kuralları anlatıyor.</p>
+      <nav class="toc" aria-label="Bu sayfada">
+        <a href="#eleme">Eleme kuralları</a><a href="#puan">Önem puanı</a><a href="#yapay-zeka">Yapay zekâ kullanımı</a><a href="#duzeltme">Düzeltmeler</a><a href="#reklam">Reklamlar</a><a href="#gizlilik">Gizlilik</a>
+      </nav>
+
+      <h2 id="eleme">Eleme kuralları</h2>
+      <p>Bir haber puanlanmadan önce şu kurallardan geçmek zorunda:</p>
+      <ul>
+        <li><b>En az iki bağımsız kaynak ya da bir birincil kaynak.</b> Birincil kaynak; resmî açıklama, belge, mahkeme kararı veya veri setidir.</li>
+        <li><b>Ajans metni tek kaynak sayılır.</b> Aynı ajans haberini aynen yayımlayan siteler ayrı kaynak değildir. Bir haberin çok sayıda sitede çıkması tek başına doğru olduğunu göstermez.</li>
+        <li><b>Aynı olay tek kayıt.</b> Bir olayı anlatan bütün haberler tek kayıtta birleştirilir.</li>
+        <li><b>Konu dengesi.</b> Günün listesinde bir kategoriden en fazla 3–4 haber yer alır.</li>
+        <li><b>Hassas konular elle onaylanır.</b> Sağlık, seçim ve şiddet içeren haberler editör onayı olmadan yayımlanmaz.</li>
+      </ul>
+
+      <h2 id="puan">Önem puanı</h2>
+      <p>Elemeyi geçen her haber 0–100 arası bir önem puanı alır. Keşfet'teki "Önemli" sıralaması ve ana sayfadaki seçim bu puana dayanır.</p>
+      <div class="tbl"><table>
+        <thead><tr><th scope="col">Ölçüt</th><th scope="col">Ağırlık</th><th scope="col">Sorduğumuz soru</th></tr></thead>
+        <tbody><tr><th scope="row">Olayın toplumsal ve ekonomik etkisi</th><td><b>%30</b><span class="wbar" style="--w:96.0%"></span></td><td>Kaç kişiyi, ne kadar doğrudan etkiliyor?</td></tr><tr><th scope="row">Güncellik</th><td><b>%20</b><span class="wbar" style="--w:64.0%"></span></td><td>Son 24 saatte mi gelişti, hâlâ sürüyor mu?</td></tr><tr><th scope="row">Bağımsız kaynaklarla doğrulanma</th><td><b>%20</b><span class="wbar" style="--w:64.0%"></span></td><td>Kendi haberini yapan farklı kaynaklar ya da birincil belge var mı?</td></tr><tr><th scope="row">Ülke ve okur ilgisi</th><td><b>%15</b><span class="wbar" style="--w:48.0%"></span></td><td>Seçilen ülke için ne kadar önemli? Tıklama verisi tek başına belirleyici olmaz.</td></tr><tr><th scope="row">Haber değeri ve özgünlük</th><td><b>%15</b><span class="wbar" style="--w:48.0%"></span></td><td>Yeni bilgi içeriyor mu, yoksa bilinen bir şeyin tekrarı mı?</td></tr></tbody>
+      </table></div>
+      <p class="note">Bu ağırlıklar başlangıç varsayımıdır; okur geri bildirimleri ve kullanım verileriyle ayarlanacak. Değiştiğinde bu sayfada tarihiyle birlikte gösterilecek.</p>
+
+      <h2 id="yapay-zeka">Yapay zekâ kullanımı</h2>
+      <p>Haberlerin toplanması, gruplanması, puanlanması ve ilk özet taslağı yapay zekâ yardımıyla hazırlanır. Her özetin altında asıl kaynağın bağlantısı bulunur; ayrıntı ve bağlam için her zaman kaynağı okumanızı öneririz. Yapay zekâ kaynakta olmayan bilgi eklememek, yorum yapmamak ve taraf tutmamak üzere yönlendirilir; buna rağmen hata yapabilir. Bu yüzden haberler yayından önce kontrol edilir ve her haberde "Yapay zekâ ile özetlendi" notu yer alır.</p>
+
+      <h2 id="duzeltme">Düzeltmeler</h2>
+      <p>Bir hata fark ettiğimizde haberi düzeltir, haberin altına düzeltmenin tarihini ve neyin değiştiğini ekleriz. Hatayı sessizce silmeyiz. Gözünüze bir hata, eksik kaynak ya da yanlış başlık çarptıysa aşağıdan bildirebilirsiniz.</p>
+      <form class="fb" id="fb" novalidate>
+        <div class="fb-row">
+          <label for="fb-kind">Konu</label>
+          <select id="fb-kind" name="kind">
+            <option value="hata">Haberde hata var</option>
+            <option value="kaynak">Kaynak eksik veya yanlış</option>
+            <option value="oneri">Öneri</option>
+            <option value="diger">Diğer</option>
+          </select>
+        </div>
+        <div class="fb-row">
+          <label for="fb-msg">Mesajınız</label>
+          <textarea id="fb-msg" name="message" rows="5" minlength="5" maxlength="2000" required aria-describedby="fb-help"></textarea>
+          <p class="fb-help" id="fb-help">Hangi haber olduğunu ve neyin yanlış olduğunu yazın. Kişisel bilgi paylaşmanıza gerek yok.</p>
+        </div>
+        <button class="btn" type="submit">Gönder</button>
+        <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <h2 id="reklam">Reklamlar</h2>
+      <p>Kısaca ücretsizdir ve reklamlarla ayakta durur. Reklamlar her zaman "Reklam" etiketi taşır ve içerikten görsel olarak ayrılır. Günlük oyunların ortasında reklam gösterilmez; reklam yalnızca sonuç ekranında yer alabilir. Hangi haberin seçileceğine reklamverenler karışmaz.</p>
+
+      <h2 id="gizlilik">Gizlilik</h2>
+      <p>Şu anda Kısaca reklam veya analiz çerezi kullanmıyor; yazı tipleri dahil her şey kendi sunucumuzdan geliyor. Oyun ilerlemeniz ve seriniz yalnızca cihazınızdaki tarayıcı hafızasında tutulur. Reklam ve ölçüm araçları eklendiğinde, zorunlu olmayan hiçbir araç sizin izniniz olmadan çalışmayacak ve izninizi istediğiniz zaman değiştirebileceksiniz.</p>
+      <p class="note">Son güncelleme: 1 Aralık 2026</p>
+    </div>
+  </article>
+</main>
+<nav class="tabbar" aria-label="Uygulama menüsü">
+  <a href="./"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/></svg>Bugün</a>
+  <a href="kesfet.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg>Keşfet</a>
+  <a href="./#oyun"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>Oyunlar</a>
+  <a href="./#kisa"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>Kısa kısa</a>
+</nav>
+<footer class="foot">
+  <div class="wrap">
+    <p>Kısaca, günün önemli haberlerini farklı kaynaklardan derleyip kısaltır; her haberin altındaki bağlantı asıl kaynağa gider. Yeni baskı her sabah 06.30'da, yeni işlem her gece 00.00'da (TSİ).</p>
+    <p><a href="yontem.html">Haberleri nasıl seçiyoruz?</a> &nbsp;·&nbsp; © 2026 Kısaca</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var f = document.getElementById('fb'), st = document.getElementById('fb-status');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = f.message.value.trim();
+    if (msg.length < 5) { st.textContent = 'Lütfen en az birkaç kelime yazın.'; f.message.focus(); return; }
+    var b = f.querySelector('button'); b.disabled = true; st.textContent = 'Gönderiliyor...';
+    var K = 'sb_publishable_XxZ7ATjRIupBvnF0Fy5N6A_EQAC1Reg';
+    fetch('https://rhwymmgrvvudrdhnmhwk.supabase.co/rest/v1/feedback', {
+      method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ kind: f.kind.value, message: msg, page: (document.referrer || '').slice(0, 300) || null })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      f.reset(); st.textContent = 'Teşekkürler, bildiriminiz bize ulaştı.';
+    }).catch(function () { st.textContent = 'Gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.'; })
+      .then(function () { b.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
