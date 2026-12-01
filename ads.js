@@ -53,12 +53,15 @@
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
   }
 
-  var on = (CONFIG.enabled && !isApp) || preview;
+  /* Reklam ağı bağlanana kadar da alanlar görünür kalır: yerleşim ve boyut şimdiden belli olsun */
+  var SHOW_PLACEHOLDERS = true;
+  var on = (CONFIG.enabled && !isApp) || preview || SHOW_PLACEHOLDERS;
+  var label = function (slot) { return preview ? 'Reklam alanı · ' + slot : T('Reklam alanı'); };
   window.KISACA_ADS = {
     on: on, preview: preview,
     mount: function (slot) {
       var s = document.createElement('aside'); s.className = 'ad ad--result'; s.setAttribute('data-slot', slot); s.setAttribute('aria-label', T('Reklam'));
-      s.innerHTML = '<span class="ad-label">' + T('Reklam') + '</span><div class="ad-box">' + (preview ? 'Reklam alanı · ' + slot : '') + '</div>';
+      s.innerHTML = '<span class="ad-label">' + T('Reklam') + '</span><div class="ad-box">' + label(slot) + '</div>';
       setTimeout(function () { fill(s); }, 0);
       return s;
     },
@@ -66,7 +69,8 @@
   };
   if (on) [].slice.call(document.querySelectorAll('.ad')).forEach(function (a) {
     a.hidden = false;
-    if (preview) a.querySelector('.ad-box').textContent = 'Reklam alanı · ' + a.getAttribute('data-slot');
+    a.querySelector('.ad-box').textContent = label(a.getAttribute('data-slot'));
+    a.setAttribute('aria-label', T('Reklam'));
   });
 
   /* ---------- izin penceresi ---------- */
@@ -105,7 +109,7 @@
   }
   var existing = getConsent();
   if (existing) applyConsent(existing);
-  else if ((on && !preview) || /[?&]izin=1\b/.test(location.search)) openBanner();
+  else if ((CONFIG.enabled && !isApp && !preview) || /[?&]izin=1\b/.test(location.search)) openBanner();
   /* altbilgideki "Çerez tercihleri" bağlantısı */
   document.addEventListener('click', function (e) {
     var l = e.target.closest && e.target.closest('[data-consent]');
