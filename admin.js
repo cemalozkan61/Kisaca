@@ -87,14 +87,14 @@
     ({ queue: loadQueue, edition: loadEdition, feedback: loadFeedback, perf: loadPerf })[state.tab]();
   }
   function counts() {
-    sb.from('stories').select('id', { count: 'exact', head: true }).eq('status', 'review').then(function (r) { $('#n-review').textContent = r.count ? r.count : ''; });
+    sb.from('stories').select('id', { count: 'exact', head: true }).eq('status', 'review').eq('lang', 'tr').then(function (r) { $('#n-review').textContent = r.count ? r.count : ''; });
     sb.from('feedback').select('id', { count: 'exact', head: true }).eq('status', 'yeni').then(function (r) { $('#n-feedback').textContent = r.count ? r.count : ''; });
   }
 
   /* ---------- haber kuyruğu ---------- */
   function loadQueue() {
     var box = $('#queue'); box.innerHTML = '<p class="adm-empty">Yükleniyor...</p>';
-    var q = sb.from('stories').select('*').order('score', { ascending: false }).limit(200);
+    var q = sb.from('stories').select('*').eq('lang', 'tr').order('score', { ascending: false }).limit(200);
     if (state.filter === 'review') q = q.in('status', ['review', 'draft']); else if (state.filter) q = q.eq('status', state.filter);
     if (state.filter !== 'review') q = q.eq('edition_date', state.day);
     q.then(function (r) {
@@ -195,6 +195,7 @@
       if (p.status === 'published' && !s.published_at) p.published_at = new Date().toISOString();
       sb.from('stories').update(p).eq('id', s.id).select().single().then(function (r) {
         if (r.error) { toast('Kaydedilemedi: ' + r.error.message, true); return; }
+        if (extra && extra.status) sb.from('stories').update({ status: extra.status, published_at: p.published_at || s.published_at || null }).eq('slug', s.slug + '-en').then(function () {});
         toast(extra && extra.status ? STATUS[extra.status] : 'Kaydedildi');
         var nf = storyEditor(r.data); f.replaceWith(nf); counts();
       });
@@ -214,8 +215,8 @@
   function loadEdition() {
     var box = $('#edition'); box.innerHTML = '<p class="adm-empty">Yükleniyor...</p>';
     Promise.all([
-      sb.from('editions').select('*').eq('edition_date', state.day).maybeSingle(),
-      sb.from('stories').select('slug,category,title,summary,why,sources,score,status,sensitive').eq('edition_date', state.day).neq('status', 'rejected').order('score', { ascending: false })
+      sb.from('editions').select('*').eq('edition_date', state.day).eq('lang', 'tr').eq('country', 'TR').maybeSingle(),
+      sb.from('stories').select('slug,category,title,summary,why,sources,score,status,sensitive').eq('edition_date', state.day).eq('lang', 'tr').neq('status', 'rejected').order('score', { ascending: false })
     ]).then(function (res) {
       var ed = res[0].data, stories = res[1].data || [];
       box.innerHTML = '';
@@ -227,7 +228,7 @@
       box.appendChild(head);
       var pending = stories.filter(function (s) { return s.status === 'review' || s.status === 'draft'; }).length;
       var sensitive = stories.filter(function (s) { return s.sensitive && s.status !== 'published'; }).length;
-      box.appendChild(el('p', 'adm-hint', stories.length + ' haber · ' + pending + ' incelemede' + (sensitive ? ' · ' + sensitive + ' hassas haber elle onay bekliyor' : '') + ' · ' + (d.quiz || []).length + ' soru'));
+      box.appendChild(el('p', 'adm-hint', 'Türkçe baskı. İngilizce baskı sabah görevinde çevrilir; buradaki düzenlemeler İngilizceye otomatik yansımaz. · ' + stories.length + ' haber · ' + pending + ' incelemede' + (sensitive ? ' · ' + sensitive + ' hassas haber elle onay bekliyor' : '') + ' · ' + (d.quiz || []).length + ' soru'));
 
       var ol = el('ol', 'adm-ed-list');
       (d.stories || []).forEach(function (s, i) {
@@ -243,7 +244,7 @@
       rebuild.title = 'Ana sayfadaki 8 haberi ve kategori listelerini, kuyruktaki güncel başlık, özet ve puanlara göre yeniden kurar. Hızlı başlıklar, günün sayısı, kısa haberler ve sorular korunur.';
       rebuild.addEventListener('click', function () {
         var nd = rebuildEdition(d, stories);
-        sb.from('editions').update({ data: nd, updated_at: new Date().toISOString() }).eq('edition_date', state.day).then(function (r) {
+        sb.from('editions').update({ data: nd, updated_at: new Date().toISOString() }).eq('edition_date', state.day).eq('lang', 'tr').eq('country', 'TR').then(function (r) {
           if (r.error) toast('Oluşturulamadı: ' + r.error.message, true); else { toast('Baskı kuyruktan yeniden oluşturuldu'); loadEdition(); }
         });
       });
@@ -269,7 +270,7 @@
       sv.addEventListener('click', function () {
         var nd; try { nd = JSON.parse(ta.value); } catch (e) { toast('Geçersiz JSON: ' + e.message, true); return; }
         if (!Array.isArray(nd.stories) || !nd.stories.length) { toast('stories dizisi boş olamaz.', true); return; }
-        sb.from('editions').update({ data: nd, updated_at: new Date().toISOString() }).eq('edition_date', state.day).then(function (r) { if (r.error) toast(r.error.message, true); else { toast('Kaydedildi'); loadEdition(); } });
+        sb.from('editions').update({ data: nd, updated_at: new Date().toISOString() }).eq('edition_date', state.day).eq('lang', 'tr').eq('country', 'TR').then(function (r) { if (r.error) toast(r.error.message, true); else { toast('Kaydedildi'); loadEdition(); } });
       });
       det.appendChild(ta); det.appendChild(sv);
       box.appendChild(det);

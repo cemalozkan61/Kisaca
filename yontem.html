@@ -19,6 +19,10 @@
 <meta name="theme-color" content="#0b0f0e">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://kisaca.vercel.app/yontem.html">
+<link rel="alternate" hreflang="tr" href="https://kisaca.vercel.app/yontem.html">
+<link rel="alternate" hreflang="en" href="https://kisaca.vercel.app/en/yontem.html">
+<link rel="alternate" hreflang="x-default" href="https://kisaca.vercel.app/yontem.html">
+<script src="i18n.js"></script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page-doc">
@@ -39,6 +43,7 @@
 <main id="icerik">
   <article class="sec doc">
     <div class="wrap doc-wrap">
+      <div data-lang="tr">
       <h1 class="h-page">Haberleri nasıl seçiyoruz?</h1>
       <p class="lead">Kısaca her gün çok sayıda kaynaktan haber toplar, aynı olayı anlatan haberleri birleştirir, aşağıdaki kurallara göre seçer ve kısaltır. Bu sayfa o kuralları anlatıyor.</p>
       <nav class="toc" aria-label="Bu sayfada">
@@ -68,6 +73,53 @@
 
       <h2 id="duzeltme">Düzeltmeler</h2>
       <p>Bir hata fark ettiğimizde haberi düzeltir, haberin altına düzeltmenin tarihini ve neyin değiştiğini ekleriz. Hatayı sessizce silmeyiz. Gözünüze bir hata, eksik kaynak ya da yanlış başlık çarptıysa aşağıdan bildirebilirsiniz.</p>
+      
+
+      <h2 id="reklam">Reklamlar</h2>
+      <p>Kısaca ücretsizdir ve reklamlarla ayakta durur. Reklamlar her zaman "Reklam" etiketi taşır ve içerikten görsel olarak ayrılır. Günlük oyunların ortasında reklam gösterilmez; reklam yalnızca sonuç ekranında yer alabilir. Hangi haberin seçileceğine reklamverenler karışmaz.</p>
+
+      <h2 id="gizlilik">Gizlilik</h2>
+      <p>Şu anda Kısaca reklam veya analiz çerezi kullanmıyor; yazı tipleri dahil her şey kendi sunucumuzdan geliyor. Oyun ilerlemeniz ve seriniz yalnızca cihazınızdaki tarayıcı hafızasında tutulur. Reklam ve ölçüm araçları eklendiğinde, zorunlu olmayan hiçbir araç sizin izniniz olmadan çalışmayacak ve izninizi istediğiniz zaman değiştirebileceksiniz.</p>
+      <p class="note">Son güncelleme: 1 Aralık 2026</p>
+    </div>
+      <div data-lang="en" hidden>
+      <h1 class="h-page">How we choose the news</h1>
+      <p class="lead">Every day Kısaca collects news from many sources, merges stories about the same event, selects them using the rules below and keeps them short. This page explains those rules.</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#e-eleme">Filtering rules</a><a href="#e-puan">Importance score</a><a href="#yapay-zeka-en">Use of AI</a><a href="#duzeltme-en">Corrections</a><a href="#e-reklam">Advertising</a><a href="#e-gizlilik">Privacy</a>
+      </nav>
+      <h2 id="e-eleme">Filtering rules</h2>
+      <p>Before a story is scored it must pass these rules:</p>
+      <ul>
+        <li><b>At least two independent sources or one primary source.</b> A primary source is an official statement, document, court ruling or dataset.</li>
+        <li><b>Wire copy counts once.</b> Sites republishing the same agency story are not separate sources. A story appearing on many sites does not by itself make it true.</li>
+        <li><b>One event, one entry.</b> All stories about the same event are merged.</li>
+        <li><b>Topic balance.</b> The daily list includes at most 3–4 stories from one category.</li>
+        <li><b>Sensitive topics are approved by hand.</b> Health, election and violence stories are not published without editor approval.</li>
+      </ul>
+      <h2 id="e-puan">Importance score</h2>
+      <p>Every story that passes gets a score from 0 to 100. The "Important" sort in Explore and the home page selection are based on it.</p>
+      <div class="tbl"><table>
+        <thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">The question we ask</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Social and economic impact</th><td><b>30%</b><span class="wbar" style="--w:96%"></span></td><td>How many people does it affect, and how directly?</td></tr>
+          <tr><th scope="row">Timeliness</th><td><b>20%</b><span class="wbar" style="--w:64%"></span></td><td>Did it happen in the last 24 hours, is it still developing?</td></tr>
+          <tr><th scope="row">Independent verification</th><td><b>20%</b><span class="wbar" style="--w:64%"></span></td><td>Are there separate outlets with their own reporting, or a primary document?</td></tr>
+          <tr><th scope="row">Country and reader interest</th><td><b>15%</b><span class="wbar" style="--w:48%"></span></td><td>How important is it for the selected country? Click data is never decisive on its own.</td></tr>
+          <tr><th scope="row">News value and originality</th><td><b>15%</b><span class="wbar" style="--w:48%"></span></td><td>Does it contain new information, or repeat something already known?</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">These weights are a starting assumption and will be tuned with reader feedback and usage data. Changes will be shown on this page with a date.</p>
+      <h2 id="yapay-zeka-en">Use of AI</h2>
+      <p>Collecting, grouping and scoring stories and the first summary draft are done with the help of AI. Every summary links to the original source; we recommend reading it for detail and context. The AI is instructed not to add information that is not in the source, not to comment and not to take sides; it can still make mistakes. That is why stories are checked before publication and each one carries a "Summarised with AI" note. English versions are translated from the Turkish edition.</p>
+      <h2 id="duzeltme-en">Corrections</h2>
+      <p>When we find an error we correct the story and add the date and what changed underneath. We never delete mistakes silently. If you spot an error, a missing source or a wrong headline, you can report it with the form on the Turkish version of this page or in English below.</p>
+      <h2 id="e-reklam">Advertising</h2>
+      <p>Kısaca is free and funded by advertising. Ads are always labelled "Advertisement" and visually separated from content. No ads are shown in the middle of the daily games; an ad may appear only on the result screen. Advertisers have no say in which stories are selected.</p>
+      <h2 id="e-gizlilik">Privacy</h2>
+      <p>Kısaca currently uses no advertising or analytics cookies; everything, including fonts, is served from our own server. Your game progress and streak are stored only in your browser on your device unless you create an account. When advertising or measurement tools are added, nothing non-essential will run without your consent, and you will be able to change your choice at any time. See the <a href="gizlilik.html">privacy notice</a>.</p>
+      <p class="note">Last updated: 1 December 2026</p>
+</div>
       <form class="fb" id="fb" novalidate>
         <div class="fb-row">
           <label for="fb-kind">Konu</label>
@@ -86,13 +138,6 @@
         <button class="btn" type="submit">Gönder</button>
         <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
       </form>
-
-      <h2 id="reklam">Reklamlar</h2>
-      <p>Kısaca ücretsizdir ve reklamlarla ayakta durur. Reklamlar her zaman "Reklam" etiketi taşır ve içerikten görsel olarak ayrılır. Günlük oyunların ortasında reklam gösterilmez; reklam yalnızca sonuç ekranında yer alabilir. Hangi haberin seçileceğine reklamverenler karışmaz.</p>
-
-      <h2 id="gizlilik">Gizlilik</h2>
-      <p>Şu anda Kısaca reklam veya analiz çerezi kullanmıyor; yazı tipleri dahil her şey kendi sunucumuzdan geliyor. Oyun ilerlemeniz ve seriniz yalnızca cihazınızdaki tarayıcı hafızasında tutulur. Reklam ve ölçüm araçları eklendiğinde, zorunlu olmayan hiçbir araç sizin izniniz olmadan çalışmayacak ve izninizi istediğiniz zaman değiştirebileceksiniz.</p>
-      <p class="note">Son güncelleme: 1 Aralık 2026</p>
     </div>
   </article>
 </main>
@@ -105,7 +150,7 @@
 <footer class="foot">
   <div class="wrap">
     <p>Kısaca, günün önemli haberlerini farklı kaynaklardan derleyip kısaltır; her haberin altındaki bağlantı asıl kaynağa gider. Yeni baskı her sabah 06.30'da, yeni işlem her gece 00.00'da (TSİ).</p>
-    <p><a href="yontem.html">Haberleri nasıl seçiyoruz?</a> &nbsp;·&nbsp; © 2026 Kısaca</p>
+    <p><a href="yontem.html">Haberleri nasıl seçiyoruz?</a> &nbsp;·&nbsp; <a href="gizlilik.html">Gizlilik</a> &nbsp;·&nbsp; <a href="#" data-consent>Çerez tercihleri</a> &nbsp;·&nbsp; © 2026 Kısaca</p>
   </div>
 </footer>
 <script>
@@ -114,19 +159,21 @@
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = f.message.value.trim();
-    if (msg.length < 5) { st.textContent = 'Lütfen en az birkaç kelime yazın.'; f.message.focus(); return; }
-    var b = f.querySelector('button'); b.disabled = true; st.textContent = 'Gönderiliyor...';
+    if (msg.length < 5) { st.textContent = T('Lütfen en az birkaç kelime yazın.'); f.message.focus(); return; }
+    var b = f.querySelector('button'); b.disabled = true; st.textContent = T('Gönderiliyor...');
     var K = 'sb_publishable_XxZ7ATjRIupBvnF0Fy5N6A_EQAC1Reg';
     fetch('https://rhwymmgrvvudrdhnmhwk.supabase.co/rest/v1/feedback', {
       method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ kind: f.kind.value, message: msg, page: (document.referrer || '').slice(0, 300) || null })
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
-      f.reset(); st.textContent = 'Teşekkürler, bildiriminiz bize ulaştı.';
-    }).catch(function () { st.textContent = 'Gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.'; })
+      f.reset(); st.textContent = T('Teşekkürler, bildiriminiz bize ulaştı.');
+    }).catch(function () { st.textContent = T('Gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.'); })
       .then(function () { b.disabled = false; });
   });
 })();
 </script>
+<script src="ads.js"></script>
+<script src="shell.js"></script>
 </body>
 </html>

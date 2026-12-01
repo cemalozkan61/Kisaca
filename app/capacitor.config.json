@@ -1,0 +1,9 @@
+{
+  "appId": "app.kisaca.news",
+  "appName": "Kısaca",
+  "webDir": "www",
+  "backgroundColor": "#0b0f0e",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never", "backgroundColor": "#0b0f0e" }
+}

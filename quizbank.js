@@ -52,3 +52,57 @@ window.KISACA_BANK = {
     { q: 'Nobel Edebiyat Ödülü\'nü kazanan ilk Türk yazar kim?', options: ['Yaşar Kemal', 'Nazım Hikmet', 'Orhan Pamuk'], answer: 2, explain: 'Orhan Pamuk ödülü 2006\'da aldı.' }
   ]
 };
+
+/* English bank: same order and answers as the Turkish one */
+window.KISACA_BANK_EN = {
+  'Dünya': [
+    { q: 'According to UN data, which has been the world\'s most populous country since 2023?', options: ['China', 'India', 'USA'], answer: 1, explain: 'UN estimates show India overtook China in 2023.' },
+    { q: 'What is the capital of Australia?', options: ['Sydney', 'Melbourne', 'Canberra'], answer: 2, explain: 'Canberra was chosen as a compromise between Sydney and Melbourne.' },
+    { q: 'Which is the largest country by area?', options: ['Canada', 'Russia', 'China'], answer: 1, explain: 'Russia, at about 17 million km², is by far the largest.' },
+    { q: 'How many permanent members does the UN Security Council have?', options: ['5', '7', '10'], answer: 0, explain: 'The US, China, Russia, France and the UK, each with a veto.' },
+    { q: 'Into which sea does the Nile flow?', options: ['Red Sea', 'Mediterranean', 'Arabian Sea'], answer: 1, explain: 'The Nile reaches the Mediterranean through its wide delta in Egypt.' },
+    { q: 'What is the capital of Canada?', options: ['Toronto', 'Vancouver', 'Ottawa'], answer: 2, explain: 'Toronto is the largest city, but Ottawa is the capital.' },
+    { q: 'In which city is NATO headquartered?', options: ['Brussels', 'Geneva', 'Luxembourg'], answer: 0, explain: 'NATO\'s headquarters are in Brussels, Belgium.' },
+    { q: 'How many member states does the European Union have?', options: ['25', '27', '28'], answer: 1, explain: 'Membership fell to 27 after the UK left in 2020.' }
+  ],
+  'Ekonomi': [
+    { q: 'What is the international currency code of the Turkish lira?', options: ['TRL', 'TRY', 'TUR'], answer: 1, explain: 'TRL was the old lira; TRY has been used since the 2005 redenomination.' },
+    { q: 'Which committee sets the policy rate in Türkiye?', options: ['Monetary Policy Committee', 'Banking Regulator (BDDK)', 'Ministry of Treasury and Finance'], answer: 0, explain: 'The central bank\'s Monetary Policy Committee decides.' },
+    { q: 'Which institution publishes Türkiye\'s official inflation figures?', options: ['Central Bank', 'TurkStat (TÜİK)', 'BDDK'], answer: 1, explain: 'TurkStat publishes the consumer price index every month.' },
+    { q: 'Which is Borsa Istanbul\'s main index?', options: ['FTSE 100', 'DAX', 'BIST 100'], answer: 2, explain: 'The FTSE 100 is London\'s index and the DAX is Germany\'s.' },
+    { q: 'In which year did euro notes and coins enter circulation?', options: ['1999', '2002', '2004'], answer: 1, explain: 'The euro launched as book money in 1999; cash arrived on 1 January 2002.' },
+    { q: 'How is a "technical recession" usually defined?', options: ['Two consecutive quarters of economic contraction', 'Inflation above 10%', 'A 20% stock market fall'], answer: 0, explain: 'A 20% fall from the peak is called a bear market.' },
+    { q: 'What is Japan\'s currency?', options: ['Yuan', 'Won', 'Yen'], answer: 2, explain: 'The yuan is China\'s and the won is South Korea\'s.' },
+    { q: 'What does GDP stand for?', options: ['Gross Domestic Product', 'General Debt Position', 'Global Development Plan'], answer: 0, explain: 'The total value of goods and services produced in a country over a period.' }
+  ],
+  'Spor': [
+    { q: 'How many players does a football team start a match with?', options: ['10', '11', '12'], answer: 1, explain: 'Eleven, including the goalkeeper.' },
+    { q: 'Which city hosted the 2024 Summer Olympics?', options: ['Paris', 'Los Angeles', 'Tokyo'], answer: 0, explain: 'Los Angeles hosts 2028; Tokyo hosted the 2020 Games, held in 2021.' },
+    { q: 'Which Grand Slam tennis tournament is played on grass?', options: ['Roland Garros', 'Wimbledon', 'US Open'], answer: 1, explain: 'Roland Garros is on clay and the US Open on hard courts.' },
+    { q: 'How many players per team are on a volleyball court?', options: ['5', '6', '7'], answer: 1, explain: 'Six; teams rotate when they win back the serve.' },
+    { q: 'In which year did Galatasaray win the UEFA Cup?', options: ['1998', '2000', '2002'], answer: 1, explain: 'They beat Arsenal on penalties in the final and won the UEFA Super Cup the same year.' },
+    { q: 'Which countries hosted the 2026 FIFA World Cup?', options: ['USA, Canada and Mexico', 'Qatar', 'Brazil and Argentina'], answer: 0, explain: 'It was the first World Cup with 48 teams.' },
+    { q: 'How long is a marathon in kilometres?', options: ['40', '42.195', '45'], answer: 1, explain: 'The distance was set at the 1908 London Olympics and standardised in 1921.' },
+    { q: 'How many quarters does a basketball game have?', options: ['2', '3', '4'], answer: 2, explain: 'Four, under both NBA and FIBA rules.' }
+  ],
+  'Teknoloji': [
+    { q: 'Who invented the World Wide Web?', options: ['Bill Gates', 'Tim Berners-Lee', 'Steve Jobs'], answer: 1, explain: 'Berners-Lee proposed the web in 1989 while working at CERN.' },
+    { q: 'How many bits are in a byte?', options: ['4', '8', '16'], answer: 1, explain: 'Eight bits, giving 256 possible values.' },
+    { q: 'Which company develops the Android operating system today?', options: ['Apple', 'Google', 'Microsoft'], answer: 1, explain: 'Google bought Android Inc. in 2005.' },
+    { q: 'What does the "S" in HTTPS stand for?', options: ['Secure', 'Server', 'Speed'], answer: 0, explain: 'The connection is encrypted; the padlock icon shows it.' },
+    { q: 'In which year was the first iPhone unveiled?', options: ['2005', '2007', '2009'], answer: 1, explain: 'Steve Jobs unveiled it in January 2007.' },
+    { q: 'In which year was the Dartmouth workshop, seen as the birth of AI as a field?', options: ['1956', '1969', '1984'], answer: 0, explain: 'The term "artificial intelligence" was used in its proposal.' },
+    { q: 'What is the name of Togg\'s first production model?', options: ['T10F', 'T10X', 'TX1'], answer: 1, explain: 'The T10X, a compact SUV, was Togg\'s first model, on sale from 2023.' },
+    { q: 'What does "www" stand for?', options: ['World Wide Web', 'Web Wide World', 'World Web Wire'], answer: 0, explain: 'A network of pages connected by links.' }
+  ],
+  'Bilim ve Kültür': [
+    { q: 'At what temperature in °C does water boil at sea level?', options: ['90', '100', '110'], answer: 1, explain: 'At altitude, lower air pressure lowers the boiling point.' },
+    { q: 'Which is the largest planet in the Solar System?', options: ['Saturn', 'Jupiter', 'Neptune'], answer: 1, explain: 'Jupiter has more than twice the mass of all other planets combined.' },
+    { q: 'Who wrote the novel "Madonna in a Fur Coat" (Kürk Mantolu Madonna)?', options: ['Sabahattin Ali', 'Orhan Pamuk', 'Yaşar Kemal'], answer: 0, explain: 'It was serialised in 1940-41 and published as a book in 1943.' },
+    { q: 'Who wrote the lyrics of Türkiye\'s national anthem?', options: ['Namık Kemal', 'Mehmet Akif Ersoy', 'Ziya Gökalp'], answer: 1, explain: 'Parliament adopted the anthem on 12 March 1921.' },
+    { q: 'Who painted the Mona Lisa?', options: ['Michelangelo', 'Raphael', 'Leonardo da Vinci'], answer: 2, explain: 'It hangs in the Louvre in Paris.' },
+    { q: 'Mainly in which kind of light does the James Webb Space Telescope observe?', options: ['Infrared', 'Ultraviolet', 'X-ray'], answer: 0, explain: 'Infrared lets it see through dust clouds and very distant galaxies.' },
+    { q: 'How many pairs of chromosomes are in a human cell?', options: ['21', '23', '46'], answer: 1, explain: '23 pairs, 46 chromosomes in total.' },
+    { q: 'Who was the first Turkish writer to win the Nobel Prize in Literature?', options: ['Yaşar Kemal', 'Nazım Hikmet', 'Orhan Pamuk'], answer: 2, explain: 'Orhan Pamuk won it in 2006.' }
+  ]
+};

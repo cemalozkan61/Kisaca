@@ -18,6 +18,11 @@
 <meta name="apple-mobile-web-app-title" content="Kısaca">
 <meta name="theme-color" content="#0b0f0e">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="tr" href="https://kisaca.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://kisaca.vercel.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://kisaca.vercel.app/">
+<script src="i18n.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kısaca","url":"https://kisaca.vercel.app/","inLanguage":["tr","en"],"potentialAction":{"@type":"SearchAction","target":"https://kisaca.vercel.app/kesfet.html?q={q}","query-input":"required name=q"}}</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,6 +44,7 @@
 
 <main>
   <section class="hero" id="bugun" aria-labelledby="lead-h">
+    <div class="wrap"><p class="lang-note" id="lang-note" hidden>Bugünün İngilizce baskısı henüz hazır değil; Türkçe baskı gösteriliyor.</p></div>
     <div class="wrap hero-grid">
       <article class="lead-card art" id="lead-card">
         <div class="lead-body">
@@ -84,7 +90,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="oyun-h">Günün Oyunları</h2>
-        <p>Her gün iki sabit oyun ve bir bonus, toplam birkaç dakika. Bugün <b id="g-count">0/3</b> tamam.</p>
+        <p><span>Her gün iki sabit oyun ve bir bonus, toplam birkaç dakika.</span> <span>Bugün:</span> <b id="g-count">0/3</b></p>
       </div>
       <div class="gtabs" role="tablist" aria-label="Oyunlar">
         <button class="gtab" type="button" role="tab" id="t-islem" aria-controls="g-islem" aria-selected="true" data-g="islem"><span>Günün İşlemi <i id="g-no">#1</i></span><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
@@ -185,7 +191,7 @@
 <footer class="foot">
   <div class="wrap">
     <p>Kısaca, günün önemli haberlerini farklı kaynaklardan derleyip kısaltır; her haberin altındaki bağlantı asıl kaynağa gider. Yeni baskı her sabah 06.30'da, yeni işlem her gece 00.00'da (TSİ).</p>
-    <p><span id="asof"></span> &nbsp;·&nbsp; <a href="yontem.html">Haberleri nasıl seçiyoruz?</a> &nbsp;·&nbsp; © 2026 Kısaca</p>
+    <p><span id="asof"></span> &nbsp;·&nbsp; <a href="yontem.html">Haberleri nasıl seçiyoruz?</a> &nbsp;·&nbsp; <a href="gizlilik.html">Gizlilik</a> &nbsp;·&nbsp; <a href="#" data-consent>Çerez tercihleri</a> &nbsp;·&nbsp; © 2026 Kısaca</p>
   </div>
 </footer>
 
@@ -273,5 +279,6 @@ function starsFor(diff) { return diff === 0 ? 3 : diff <= 5 ? 2 : diff <= 10 ? 1
 <script src="quizbank.js"></script>
 <script src="ads.js"></script>
 <script src="games.js"></script>
+<script src="shell.js"></script>
 </body>
 </html>

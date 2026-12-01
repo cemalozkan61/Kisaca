@@ -27,7 +27,7 @@
   }
   var CHEV = '<svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function cats(s) { return s.tags.filter(function (t) { return t !== 'Manşet'; }).join(' · '); }
-  function chip(s) { var t = s.tags.filter(function (x) { return x !== 'Manşet'; }); var c = el('span', 'chip', t[0] || 'Gündem'); c.setAttribute('data-c', t[0] || ''); return c; }
+  function chip(s) { var t = s.tags.filter(function (x) { return x !== 'Manşet'; }); var c = el('span', 'chip', T(t[0] || 'Gündem')); c.setAttribute('data-c', t[0] || ''); return c; }
   function srcLine(list) {
     var p = el('p', 'src');
     p.appendChild(document.createTextNode('Kaynak: '));
@@ -55,11 +55,11 @@
     if (!DATA) return;
     DATA.stories.forEach(function (s, i) { s._slug = s.slug || String(DATA.date || '').replace(/-/g, '') + '-s-' + i; });
     var s0 = DATA.stories[0];
-    $('#hero-date').textContent = DATA.dateLabel + ' · Günün manşeti';
+    $('#hero-date').textContent = DATA.dateLabel + ' · ' + T('Günün manşeti');
     $('#lead-h').textContent = s0.title;
     $('#lead-p').textContent = firstSentence(s0.summary);
     var ls = $('#lead-src'); ls.href = s0.sources[0].url;
-    ls.textContent = 'Kaynak: ' + s0.sources[0].name;
+    ls.textContent = T('Kaynak: ') + s0.sources[0].name;
     var lc = $('#lead-card'), lt = mainTag(s0);
     lc.setAttribute('data-c', lt);
     var oldIco = lc.querySelector('.ico'); if (oldIco) oldIco.remove();
@@ -122,9 +122,9 @@
     ks.hidden = !groups.length;
     groups.forEach(function (g, gi) {
       var id = 'kat-' + gi;
-      var nav = el('a', null, g.name); nav.href = '#' + id; nav.setAttribute('data-c', g.name); cn.appendChild(nav);
+      var nav = el('a', null, T(g.name)); nav.href = '#' + id; nav.setAttribute('data-c', g.name); cn.appendChild(nav);
       var p = el('div', 'panel'); p.id = id; p.setAttribute('data-c', g.name);
-      var h = el('h3', null, g.name); h.appendChild(el('small', null, g.items.length + ' haber'));
+      var h = el('h3', null, T(g.name)); h.appendChild(el('small', null, T('{n} haber', { n: g.items.length })));
       p.appendChild(h);
       var u = el('ul');
       g.items.forEach(function (x) {
@@ -159,7 +159,7 @@
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   })();
   (function () { var t = document.getElementById('t-num'), p = document.getElementById('pc-target'); if (t && p) { var sync = function () { p.textContent = t.textContent; }; sync(); new MutationObserver(sync).observe(t, { childList: true, characterData: true, subtree: true }); } })();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+  if ('serviceWorker' in navigator && window.KISACA_ROUTED && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(function () {}); }
 
   /* how far you have read: a story counts once most of it has been on screen */
   function track(slug, kind) {
@@ -173,7 +173,7 @@
   function watchReading() {
     var total = DATA ? DATA.stories.length : 8, seen = {};
     var fill = $('#read-fill'), txt = $('#read-txt');
-    function upd() { var n = Object.keys(seen).length; txt.textContent = n + '/' + total + ' okundu'; fill.style.width = (100 * n / total) + '%'; }
+    function upd() { var n = Object.keys(seen).length; txt.textContent = T('{n}/{t} okundu', { n: n, t: total }); fill.style.width = (100 * n / total) + '%'; }
     upd();
     if (!('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (es) {
@@ -188,10 +188,22 @@
   }
 
   try {
-    fetch(SB_URL + '/rest/v1/editions?select=edition_date,data&published=eq.true&order=edition_date.desc&limit=1', {
-      headers: { apikey: SB_KEY, Accept: 'application/json' }
-    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
-      if (rows && rows[0] && rows[0].data && rows[0].data.stories) { DATA = rows[0].data; window.KISACA_DATA = DATA; document.dispatchEvent(new CustomEvent('kisaca:data')); renderNews(); if (watchReading.io) { watchReading.io.disconnect(); } watchReading(); }
+    var getEdition = function (lang) {
+      return fetch(SB_URL + '/rest/v1/editions?select=edition_date,data&published=eq.true&lang=eq.' + lang + '&country=eq.' + ((window.KISACA_PREFS && window.KISACA_PREFS.country()) || 'TR') + '&order=edition_date.desc&limit=1', {
+        headers: { apikey: SB_KEY, Accept: 'application/json' }
+      }).then(function (r) { return r.ok ? r.json() : null; });
+    };
+    var LANGNOW = window.LANG || 'tr';
+    getEdition(LANGNOW).then(function (rows) {
+      /* İngilizce baskı henüz yoksa ya da Türkçeden eskiyse en güncel Türkçe baskıyı göster */
+      if (LANGNOW === 'en') return getEdition('tr').then(function (tr) {
+        if (tr && tr[0] && (!rows || !rows[0] || tr[0].edition_date > rows[0].edition_date)) { tr[0].fallback = true; return tr; }
+        return rows;
+      });
+      return rows;
+    }).then(function (rows) {
+      if (rows && rows[0] && rows[0].data && rows[0].data.stories) { DATA = rows[0].data; window.KISACA_DATA = DATA; document.dispatchEvent(new CustomEvent('kisaca:data')); renderNews(); if (watchReading.io) { watchReading.io.disconnect(); } watchReading();
+        var nb = document.getElementById('lang-note'); if (nb) nb.hidden = !rows[0].fallback; }
     }).catch(function () {});
   } catch (e) { /* çevrimdışı: yedek baskı */ }
 
@@ -205,7 +217,7 @@
       ul.innerHTML = ''; $('#x-empty').hidden = true;
       rows.filter(function (x) { return x.captured_at === latest; }).slice(0, 8).forEach(function (x) {
         var li = el('li');
-        li.appendChild(el('span', null, x.name + (x.post_count ? ' · ' + x.post_count.toLocaleString('tr-TR') + ' gönderi' : '')));
+        li.appendChild(el('span', null, x.name + (x.post_count ? ' · ' + x.post_count.toLocaleString('tr-TR') + ' ' + T('gönderi') : '')));
         ul.appendChild(li);
       });
     }).catch(function () {});
@@ -233,7 +245,7 @@
     var tiles = P.nums.map(function (v, i) { return { id: i, v: v, used: false }; });
     return { date: date, no: puzzleNo(date), target: P.target, tiles: tiles, sel: null, op: null, hist: [], steps: [],
       best: bestOf(tiles, P.target), start: null, end: null, done: false, gaveUp: false, stars: 0, armed: null,
-      msg: 'Bir sayı seç, sonra bir işlem, sonra ikinci sayı.' };
+      msg: T('Bir sayı seç, sonra bir işlem, sonra ikinci sayı.') };
   }
   function save() { store.set('kisaca:islem:' + S.date, S); }
   function say(t, err) { S.msg = t; msgErr = !!err; }
@@ -246,14 +258,14 @@
     if (S.start == null) S.start = Date.now();
     S.armed = null;
     if (S.sel == null || S.op == null) {
-      if (S.sel === id) { S.sel = null; say('Seçim kaldırıldı. Bir sayı seç.'); }
-      else { S.sel = id; say(t.v + ' seçildi. Şimdi bir işlem seç.'); }
+      if (S.sel === id) { S.sel = null; say(T('Seçim kaldırıldı. Bir sayı seç.')); }
+      else { S.sel = id; say(T('{v} seçildi. Şimdi bir işlem seç.', { v: t.v })); }
     } else if (S.sel === id) {
-      S.sel = null; S.op = null; say('Seçim kaldırıldı. Bir sayı seç.');
+      S.sel = null; S.op = null; say(T('Seçim kaldırıldı. Bir sayı seç.'));
     } else {
       var a = S.tiles[S.sel], r = combine(a.v, S.op, t.v);
       if (r.err) {
-        say(r.err === 'div' ? a.v + ' ile ' + t.v + ' tam bölünmüyor. Başka bir sayı dene.' : 'Eşit iki sayının farkı sıfır olur, bu hamle geçersiz.', true);
+        say(r.err === 'div' ? T('{a} ile {b} tam bölünmüyor. Başka bir sayı dene.', { a: Math.max(a.v, t.v), b: Math.min(a.v, t.v) }) : T('Eşit iki sayının farkı sıfır olur, bu hamle geçersiz.'), true);
         shakeId = id;
       } else {
         S.hist.push(snap());
@@ -263,7 +275,7 @@
         S.best = bestOf(S.tiles, S.target);
         var last = S.steps[S.steps.length - 1];
         if (r.v === S.target) finish(false);
-        else if (S.tiles.filter(function (x) { return !x.used; }).length === 1) { S.sel = null; say(last + '. Sayı kalmadı: geri al ya da en yakınla bitir.'); }
+        else if (S.tiles.filter(function (x) { return !x.used; }).length === 1) { S.sel = null; say(T('{last}. Sayı kalmadı: geri al ya da en yakınla bitir.', { last: last })); }
         else say(last + '. Devam et.');
       }
     }
@@ -272,9 +284,9 @@
   function onOp(op) {
     if (S.done) return;
     S.armed = null;
-    if (S.sel == null) { say('Önce bir sayı seç.', true); render(); return; }
+    if (S.sel == null) { say(T('Önce bir sayı seç.'), true); render(); return; }
     S.op = S.op === op ? null : op;
-    say(S.op ? S.tiles[S.sel].v + ' ' + S.op + ' … İkinci sayıyı seç.' : S.tiles[S.sel].v + ' seçili. Bir işlem seç.');
+    say(S.op ? T('{v} {op} … İkinci sayıyı seç.', { v: S.tiles[S.sel].v, op: S.op }) : T('{v} seçili. Bir işlem seç.', { v: S.tiles[S.sel].v }));
     save(); render();
   }
   function onUndo() {
@@ -282,18 +294,18 @@
     var h = S.hist.pop();
     S.tiles = h.tiles; S.steps = h.steps; S.sel = null; S.op = null; S.armed = null;
     S.best = bestOf(S.tiles, S.target);
-    say('Son hamle geri alındı.');
+    say(T('Son hamle geri alındı.'));
     save(); render();
   }
   function onEnd() {
     if (S.done) return;
-    if (S.armed !== 'end') { S.armed = 'end'; say('Tekrar dokunursan ' + S.best.v + ' ile bitirirsin (' + S.best.d + ' fark).'); render(); return; }
+    if (S.armed !== 'end') { S.armed = 'end'; say(T('Tekrar dokunursan {v} ile bitirirsin ({d} fark).', { v: S.best.v, d: S.best.d })); render(); return; }
     if (S.start == null) S.start = Date.now();
     finish(false); save(); render();
   }
   function onReveal() {
     if (S.done) return;
-    if (S.armed !== 'reveal') { S.armed = 'reveal'; say('Cevaba bakarsan bugünkü oyun biter ve yıldız alamazsın. Tekrar dokun.'); render(); return; }
+    if (S.armed !== 'reveal') { S.armed = 'reveal'; say(T('Cevaba bakarsan bugünkü oyun biter ve yıldız alamazsın. Tekrar dokun.')); render(); return; }
     if (S.start == null) S.start = Date.now();
     finish(true); save(); render();
   }
@@ -314,15 +326,15 @@
   }
   function shareText() {
     var stars = '★'.repeat(S.stars) + '☆'.repeat(3 - S.stars);
-    var line = S.gaveUp ? 'Hedef ' + S.target + ' · cevaba baktım ' + stars
-      : 'Hedef ' + S.target + ' → ' + S.best.v + ' ' + stars + ' (' + (S.best.d === 0 ? 'tam isabet' : S.best.d + ' fark') + ')';
-    return 'Kısaca · Günün İşlemi #' + S.no + '\n' + line + '\n' + S.steps.length + ' hamle · ' + fmtTime(S.end - S.start);
+    var line = S.gaveUp ? T('Hedef {t} · cevaba baktım {s}', { t: S.target, s: stars })
+      : T('Hedef {n}', { n: S.target }) + ' → ' + S.best.v + ' ' + stars + ' (' + (S.best.d === 0 ? T('tam isabet') : T('{d} fark', { d: S.best.d })) + ')';
+    return 'Kısaca · ' + T('Günün İşlemi #') + S.no + '\n' + line + '\n' + T('{n} hamle · {t}', { n: S.steps.length, t: fmtTime(S.end - S.start) });
   }
   function onShare() {
     var btn = $('#btn-share'), text = shareText();
-    var fallback = function () { var ta = $('#share-fallback'); ta.hidden = false; ta.value = text; ta.focus(); ta.select(); btn.textContent = 'Metin seçili, kopyalayabilirsin'; };
+    var fallback = function () { var ta = $('#share-fallback'); ta.hidden = false; ta.value = text; ta.focus(); ta.select(); btn.textContent = T('Metin seçili, kopyalayabilirsin'); };
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Kopyalandı'; }, fallback);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { btn.textContent = T('Kopyalandı'); }, fallback);
       else fallback();
     } catch (e) { fallback(); }
   }
@@ -331,11 +343,11 @@
     $('#g-no').textContent = '#' + S.no;
     $('#t-num').textContent = S.target;
     $('#t-best').textContent = S.best.v;
-    $('#t-diff').textContent = S.best.d === 0 ? 'tam isabet' : S.best.d + ' fark';
+    $('#t-diff').textContent = S.best.d === 0 ? T('tam isabet') : T('{d} fark', { d: S.best.d });
     S.tiles.forEach(function (t, i) {
       var b = document.getElementById('tile-' + i);
       b.className = 't';
-      if (t.used) { b.classList.add('used'); b.textContent = ''; b.disabled = true; b.setAttribute('aria-label', 'Kullanıldı'); b.removeAttribute('aria-pressed'); return; }
+      if (t.used) { b.classList.add('used'); b.textContent = ''; b.disabled = true; b.setAttribute('aria-label', T('Kullanıldı')); b.removeAttribute('aria-pressed'); return; }
       b.disabled = S.done; b.textContent = t.v;
       b.setAttribute('aria-label', String(t.v));
       b.setAttribute('aria-pressed', S.sel === i ? 'true' : 'false');
@@ -351,14 +363,14 @@
     });
     var msg = $('#msg'); msg.textContent = S.msg; msg.classList.toggle('err', msgErr);
     $('#btn-undo').disabled = !S.hist.length;
-    $('#btn-end').textContent = S.armed === 'end' ? S.best.v + ' ile bitir' : 'En yakınla bitir';
-    $('#btn-reveal').textContent = S.armed === 'reveal' ? 'Evet, cevabı göster' : 'Cevabı göster';
+    $('#btn-end').textContent = S.armed === 'end' ? T('{v} ile bitir', { v: S.best.v }) : T('En yakınla bitir');
+    $('#btn-reveal').textContent = S.armed === 'reveal' ? T('Evet, cevabı göster') : T('Cevabı göster');
     $('#play').hidden = S.done;
     var res = $('#result'); res.hidden = !S.done;
     if (S.done) {
-      $('#r-stars').textContent = S.gaveUp ? 'Cevaba baktın' : '★'.repeat(S.stars) + '☆'.repeat(3 - S.stars);
-      $('#r-head').textContent = S.gaveUp ? S.target + ' böyle bulunuyor' : (S.best.d === 0 ? 'Tam isabet: ' + S.target : S.best.v + ' ile ' + S.best.d + ' farkla bitirdin');
-      $('#r-line').textContent = S.gaveUp ? 'Seri bozulmadı; yarın yeni bir işlem var.' : S.steps.length + ' hamle, ' + fmtTime(S.end - S.start);
+      $('#r-stars').textContent = S.gaveUp ? T('Cevaba baktın') : '★'.repeat(S.stars) + '☆'.repeat(3 - S.stars);
+      $('#r-head').textContent = S.gaveUp ? T('{t} böyle bulunuyor', { t: S.target }) : (S.best.d === 0 ? T('Tam isabet: {t}', { t: S.target }) : T('{v} ile {d} farkla bitirdin', { v: S.best.v, d: S.best.d }));
+      $('#r-line').textContent = S.gaveUp ? T('Seri bozulmadı; yarın yeni bir işlem var.') : T('{n} hamle, {t}', { n: S.steps.length, t: fmtTime(S.end - S.start) });
       var sol = $('#solution'); sol.innerHTML = '';
       P.steps.forEach(function (x) { sol.appendChild(el('li', null, x)); });
     }
@@ -376,7 +388,7 @@
     $('#g-time').textContent = fmtTime(S.start == null ? 0 : (S.done ? S.end : now) - S.start);
     if (S.done) {
       var left = DAY - ((now + TZ) % DAY);
-      $('#next').textContent = 'Yeni işlem ' + Math.floor(left / 3600e3) + ' sa ' + String(Math.floor(left / 60e3) % 60).padStart(2, '0') + ' dk sonra.';
+      $('#next').textContent = T('Yeni işlem {h} sa {m} dk sonra.', { h: Math.floor(left / 3600e3), m: String(Math.floor(left / 60e3) % 60).padStart(2, '0') });
     }
     if (istDate() !== S.date && (S.done || S.start == null)) { S = freshState(istDate()); save(); render(); }
   }
@@ -386,7 +398,7 @@
     var saved = store.get('kisaca:islem:' + today);
     P = genPuzzle(today);
     if (saved && saved.date === today && saved.target === P.target && Array.isArray(saved.tiles) && saved.tiles.length === 6) {
-      S = saved; S.armed = null; if (!S.msg) S.msg = 'Bir sayı seç, sonra bir işlem, sonra ikinci sayı.';
+      S = saved; S.armed = null; if (!S.msg) S.msg = T('Bir sayı seç, sonra bir işlem, sonra ikinci sayı.');
     } else S = freshState(today);
     for (var i = 0; i < 6; i++) (function (idx) { document.getElementById('tile-' + idx).addEventListener('click', function () { onTile(idx); }); })(i);
     document.querySelectorAll('.op').forEach(function (b) { b.addEventListener('click', function () { onOp(b.dataset.op); }); });
