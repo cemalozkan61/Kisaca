@@ -5,3 +5,12 @@
 --   published_at, updated_at (içerik değişince tetikleyiciyle), fts (turkish tsvector)
 -- RLS: anon yalnızca status = 'published' okur.
 -- feedback: anon yalnızca ekleyebilir (5-2000 karakter), okuyamaz.
+
+-- Faz 2 (1 Aralık 2026, Supabase'e uygulandı):
+-- admins (cemalozkan@windowslive.com), is_admin(), settings (publish_mode, fallback_publish_hour)
+-- stories: sensitive, notes, cluster_key; kategori listesine 'Gündem' eklendi; yönetici okuma/yazma politikaları
+-- editions/feedback: yönetici politikaları
+-- story_stats + track(slug, kind): kişisel veri tutmayan günlük okunma/tıklama sayacı
+-- publish_edition(date, include_sensitive): yalnızca yönetici
+-- fallback_publish(): pg_cron her 15 dakikada; ayarlanan saatte onaylanmamış baskıyı hassaslar hariç yayımlar
+-- 24 Kasım-1 Aralık baskıları stories tablosuna aktarıldı (tag_category ile)

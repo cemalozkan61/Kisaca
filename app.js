@@ -53,6 +53,7 @@
   }
   function renderNews() {
     if (!DATA) return;
+    DATA.stories.forEach(function (s, i) { s._slug = s.slug || String(DATA.date || '').replace(/-/g, '') + '-s-' + i; });
     var s0 = DATA.stories[0];
     $('#hero-date').textContent = DATA.dateLabel + ' · Günün manşeti';
     $('#lead-h').textContent = s0.title;
@@ -71,7 +72,7 @@
     var f = $('#feature'), l = $('#list');
     f.innerHTML = ''; l.innerHTML = '';
     function row(s, id) {
-      var li = el('li'); li.setAttribute('data-k', s.title); li.setAttribute('data-c', mainTag(s)); if (id) li.id = id;
+      var li = el('li'); li.setAttribute('data-k', s.title); li.setAttribute('data-slug', s._slug); li.setAttribute('data-c', mainTag(s)); if (id) li.id = id;
       var d = el('div');
       d.appendChild(chip(s));
       d.appendChild(el('h3', null, s.title));
@@ -86,7 +87,7 @@
     DATA.stories.forEach(function (s, i) {
       if (i === 0) return;
       if (i < 4) {
-        var a = el('article'); a.setAttribute('data-k', s.title); a.setAttribute('data-c', mainTag(s));
+        var a = el('article'); a.setAttribute('data-k', s.title); a.setAttribute('data-slug', s._slug); a.setAttribute('data-c', mainTag(s));
         a.appendChild(artFor(mainTag(s)));
         a.appendChild(chip(s));
         a.appendChild(el('h3', null, s.title));
@@ -161,6 +162,14 @@
   if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(function () {}); }
 
   /* how far you have read: a story counts once most of it has been on screen */
+  function track(slug, kind) {
+    if (!slug) return;
+    try { fetch(SB_URL + '/rest/v1/rpc/track', { method: 'POST', keepalive: true, headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_slug: slug, p_kind: kind }) }); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest && e.target.closest('[data-slug] a[href^="http"]');
+    if (l) track(l.closest('[data-slug]').getAttribute('data-slug'), 'click');
+  });
   function watchReading() {
     var total = DATA ? DATA.stories.length : 8, seen = {};
     var fill = $('#read-fill'), txt = $('#read-txt');
@@ -171,7 +180,7 @@
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         var k = e.target.getAttribute('data-k');
-        if (k && !seen[k]) { seen[k] = 1; e.target.classList.add('read'); upd(); }
+        if (k && !seen[k]) { seen[k] = 1; e.target.classList.add('read'); upd(); track(e.target.getAttribute('data-slug'), 'view'); }
       });
     }, { threshold: 0.6 });
     document.querySelectorAll('[data-k]').forEach(function (n) { io.observe(n); });

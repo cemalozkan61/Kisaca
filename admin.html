@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Yönetim · Kısaca</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b0f0e">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-admin">
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="./">kısaca</a>
+    <span class="adm-badge">Yönetim</span>
+    <span class="spacer"></span>
+    <span class="adm-user" id="who"></span>
+    <button class="btn btn-ghost btn-sm" type="button" id="logout" hidden>Çıkış</button>
+  </div>
+</header>
+<main class="wrap adm">
+  <section id="login" class="adm-card adm-login" hidden>
+    <h1>Yönetici girişi</h1>
+    <p>E-posta adresine bir giriş bağlantısı gönderilir. Bağlantı bu sayfaya geri döner.</p>
+    <form id="login-form">
+      <label for="email">E-posta</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <button class="btn" type="submit">Giriş bağlantısı gönder</button>
+      <p class="adm-msg" id="login-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="denied" class="adm-card" hidden>
+    <h1>Yetkiniz yok</h1>
+    <p>Bu hesap yönetici listesinde değil.</p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="adm-top">
+      <div class="adm-field">
+        <label for="day">Baskı tarihi</label>
+        <input type="date" id="day">
+      </div>
+      <div class="adm-field">
+        <label for="mode">Yayın modu</label>
+        <select id="mode">
+          <option value="manual">Manuel onay</option>
+          <option value="auto">Otomatik (hassaslar hariç)</option>
+        </select>
+      </div>
+      <div class="adm-field">
+        <label for="fallback">Onaylanmazsa otomatik yayın saati</label>
+        <select id="fallback">
+          <option value="-1">Kapalı</option>
+          <option value="8">08.00</option><option value="9">09.00</option><option value="10">10.00</option><option value="12">12.00</option>
+        </select>
+      </div>
+      <p class="adm-msg" id="settings-msg" role="status" aria-live="polite"></p>
+    </div>
+
+    <nav class="adm-tabs" role="tablist" aria-label="Yönetim bölümleri">
+      <button role="tab" type="button" data-t="queue" aria-selected="true">Haber kuyruğu <b id="n-review"></b></button>
+      <button role="tab" type="button" data-t="edition" aria-selected="false">Baskı</button>
+      <button role="tab" type="button" data-t="feedback" aria-selected="false">Geri bildirim <b id="n-feedback"></b></button>
+      <button role="tab" type="button" data-t="perf" aria-selected="false">Performans</button>
+    </nav>
+
+    <div id="t-queue" class="adm-pane">
+      <div class="adm-filter" role="group" aria-label="Durum filtresi">
+        <button type="button" data-s="review" aria-pressed="true">İncelemede</button>
+        <button type="button" data-s="published" aria-pressed="false">Yayında</button>
+        <button type="button" data-s="rejected" aria-pressed="false">Reddedildi</button>
+        <button type="button" data-s="" aria-pressed="false">Tümü</button>
+      </div>
+      <div id="queue"></div>
+    </div>
+
+    <div id="t-edition" class="adm-pane" hidden>
+      <div id="edition"></div>
+    </div>
+
+    <div id="t-feedback" class="adm-pane" hidden>
+      <div id="feedback"></div>
+    </div>
+
+    <div id="t-perf" class="adm-pane" hidden>
+      <div id="perf"></div>
+    </div>
+  </section>
+</main>
+<script src="assets/supabase.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

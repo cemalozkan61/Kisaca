@@ -302,6 +302,7 @@ p { margin: 0; }
 .gres .btn { justify-self: start; }
 
 /* ===== kategori renkleri (Keşfet ile ortak) ===== */
+[data-c="Gündem"] { --c: #e8efe9; --bg: radial-gradient(110% 90% at 80% 100%, #6c7a73 0%, #2a332f 42%, #0f1412 100%); --icon: #f3f6f1; }
 [data-c="Siyaset"] { --c: #ff7a7a; --bg: radial-gradient(110% 90% at 80% 100%, #d94b4b 0%, #5c1d24 42%, #170b0e 100%); --icon: #ffd0d0; }
 [data-c="Sağlık"] { --c: #ff8fc8; --bg: radial-gradient(110% 90% at 80% 100%, #d9559a 0%, #5a1d40 42%, #170b13 100%); --icon: #ffd3ea; }
 [data-c="Kültür"] { --c: #ffc79a; --bg: radial-gradient(110% 90% at 80% 100%, #d98a52 0%, #5b331b 42%, #170f0a 100%); --icon: #ffe4cc; }

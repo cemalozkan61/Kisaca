@@ -5,6 +5,7 @@
   var KEY = 'sb_publishable_XxZ7ATjRIupBvnF0Fy5N6A_EQAC1Reg';
   var PAGE = 10, AD_EVERY = 6;
   var CATS = [
+    { n: 'Gündem', d: 'Türkiye\'den günün olayları' },
     { n: 'Dünya', d: 'Uluslararası gelişmeler' },
     { n: 'Ekonomi', d: 'Piyasalar, şirketler, para' },
     { n: 'Spor', d: 'Futbol, basketbol ve fazlası' },
@@ -15,6 +16,7 @@
     { n: 'Kültür', d: 'Sanat, kitap, sinema' }
   ];
   var ICONS = {
+    'Gündem': '<path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/>',
     'Dünya': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/>',
     'Ekonomi': '<path d="M4 19h16M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/>',
     'Spor': '<circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.7h-5L8 10.4z"/><path d="M12 3v4.5M21 10.5h-5M17.5 19.5l-3-4.4M6.5 19.5l3-4.4M3 10.5h5"/>',
@@ -38,6 +40,10 @@
       var cr = r.headers.get('content-range'); var total = cr ? Number(cr.split('/')[1]) : null;
       return r.json().then(function (rows) { return { rows: rows, total: total }; });
     });
+  }
+  function track(slug, kind) {
+    if (!slug) return;
+    try { fetch(SB + 'rpc/track', { method: 'POST', keepalive: true, headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_slug: slug, p_kind: kind }) }); } catch (e) {}
   }
   function syncUrl() {
     var p = new URLSearchParams();
@@ -93,7 +99,7 @@
     src.appendChild(document.createTextNode('Kaynak: '));
     (s.sources || []).filter(Boolean).forEach(function (x, i) {
       if (i) src.appendChild(document.createTextNode(', '));
-      var a = el('a', null, x.name); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; src.appendChild(a);
+      var a = el('a', null, x.name); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', function () { track(s.slug, 'click'); }); src.appendChild(a);
     });
     li.appendChild(src);
     var meta = el('p', 'meta');
